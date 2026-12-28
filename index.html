@@ -758,6 +758,11 @@ $("save").onclick = async () => {
     try { const r = await fetch(path); if (!r.ok) throw 0; files.set(path, new Uint8Array(await r.arrayBuffer())); }
     catch { missing.push(path); }
   }
+  // Short links: tovfrencken.com/project-name. GitHub Pages shows 404.html for unknown addresses, which sends visitors on to the project
+  files.set("404.html", new TextEncoder().encode(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(out.name)}</title><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+var s = location.pathname.replace(/^\\/+|\\/+$/g, "").split("/").pop();
+location.replace("/" + (/^[a-z0-9-]+$/.test(s) ? "#p/" + s : ""));
+<\/script></head><body><p><a href="/">${esc(out.name)}</a></p></body></html>`));
   const doc = new DOMParser().parseFromString(SOURCE, "text/html");
   doc.getElementById("data").textContent = JSON.stringify(out).replace(/</g, "\\u003c");
   doc.title = out.name + ", architecture and design";
