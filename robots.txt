@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /pdfs/
-
-Sitemap: https://tovfrencken.com/sitemap.xml
