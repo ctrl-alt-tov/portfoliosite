@@ -1,0 +1,83 @@
+/* Matches tovfrencken.com. Everything is scoped to .blb; colours are set here once. */
+.blb{--bg:#f7f6f2;--ink:#111;--soft:#55534d;--red:#ff1e10;--yellow:#ffe600;--blue:#1437ff;--height:100dvh;--pad:24px;color-scheme:light}
+/* Every step has its own colour field. letter = the block, mark = handles, sel = what is selected, grid lines inside and outside the letter */
+.blb[data-step="1"]{--board:var(--red);--letter:#fff;--mark:var(--ink);--on-mark:#fff;--sel:var(--yellow);--on-sel:var(--ink);--grid-in:#111;--grid-out:#fff}
+.blb[data-step="2"]{--board:var(--yellow);--letter:var(--ink);--mark:var(--red);--on-mark:#fff;--sel:var(--blue);--on-sel:#fff;--grid-in:#fff;--grid-out:#111}
+.blb[data-step="3"]{--board:var(--blue);--letter:#fff;--mark:var(--ink);--on-mark:#fff;--sel:var(--yellow);--on-sel:var(--ink);--grid-in:#111;--grid-out:#fff}
+.blb[data-step="4"]{--board:var(--bg);--letter:var(--ink);--mark:var(--ink);--on-mark:#fff;--sel:var(--ink);--on-sel:#fff;--grid-in:#fff;--grid-out:#111}
+body{margin:0}
+.blb,.blb *{box-sizing:border-box;min-width:0}
+.blb{background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif;display:grid;height:var(--height);min-height:720px;
+  grid-template:"head head head" auto "tray main panel" minmax(0,1fr) "word word word" auto / 190px minmax(0,1fr) 336px}
+.blb :is(button,input,select,textarea){font:inherit;color:inherit}
+.blb button{min-height:38px;padding:5px 15px;border:1px solid var(--ink);border-radius:99px;background:transparent;cursor:pointer;font-size:15px;line-height:1.2}
+.blb button:hover{background:#1111111a}
+.blb button:disabled{opacity:.35;cursor:default;background:transparent}
+.blb :is(button.main,button[aria-pressed=true]){background:var(--ink);color:var(--bg)}
+.blb :is(input[type=text],input[type=number],select,textarea){min-height:38px;padding:4px 0;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:transparent;width:100%}
+.blb select option{background:var(--bg);color:var(--ink)}
+.blb :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.blb header{grid-area:head;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding:9px var(--pad);border-bottom:1px solid var(--ink)}
+.blb h1{font-size:21px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em}
+.blb .name{display:flex;gap:10px;align-items:center;white-space:nowrap;font-size:15px;color:var(--soft)}
+.blb .name input{width:180px;color:var(--ink);font-size:16px}
+.blb .acts{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.blb .acts button:not(#otf,#zip){border-color:transparent;font-weight:700;padding:5px 9px}
+.blb nav{grid-area:tray;padding:16px 16px 16px var(--pad);display:grid;grid-template-columns:repeat(3,1fr);gap:7px;align-content:start;overflow-y:auto;border-right:1px solid var(--ink)}
+.blb nav button{height:44px;padding:0;min-height:0;display:grid;place-items:center;border-radius:0;border-color:#1114;overflow:hidden;color:var(--soft);font-size:17px}
+.blb nav button.has{border-color:transparent}
+.blb nav svg{width:100%;height:100%;display:block;fill:var(--ink)}
+.blb nav button[aria-current=true]{background:var(--board);color:var(--letter);border:5px solid var(--board)}
+.blb nav button[aria-current=true] svg{fill:var(--letter)}
+.blb[data-step="4"] nav button[aria-current=true]{border-color:var(--ink);border-width:2px;padding:3px}
+.blb nav form{grid-column:1/-1;height:max-content;display:flex;gap:8px;margin-top:8px}
+.blb nav form button{width:auto;height:auto;min-height:38px;padding:0 13px;font-size:15px;color:var(--ink);flex:none;border-radius:99px;border-color:var(--ink)}
+.blb main{grid-area:main;background:var(--board);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.blb .bar{background:var(--bg);border-bottom:1px solid var(--ink);padding:12px var(--pad)}
+.blb .steps{display:inline-flex;max-width:100%;border:1px solid var(--ink);border-radius:99px;overflow:hidden}
+.blb .steps button{border:0;border-radius:0;border-left:1px solid var(--ink);padding:5px 18px}
+.blb .steps button:first-child{border-left:0}
+.blb .steps button:focus-visible{outline-offset:-4px}
+.blb #board{width:100%;height:100%;padding-top:14px;touch-action:none;user-select:none;-webkit-user-select:none;display:block;cursor:crosshair}
+.blb #board text{font:700 2.5px "Bricolage Grotesque",system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.blb #say{margin:0;padding:8px var(--pad) 16px;min-height:52px;font-weight:700;font-size:19px;line-height:1.25;text-align:center;color:var(--letter)}
+.blb aside{grid-area:panel;padding:20px var(--pad);border-left:1px solid var(--ink);overflow-y:auto}
+.blb .eyebrow{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.09em;color:var(--ink)}
+.blb .eyebrow span{text-transform:uppercase}
+.blb aside h2{font-size:54px;line-height:.95;margin:0 0 18px;font-weight:800;letter-spacing:-.055em}
+.blb aside h3{font-size:16px;font-weight:700;margin:20px 0 8px}
+.blb aside p:not(.eyebrow){margin:0 0 12px;color:var(--soft)}
+.blb aside p.warn{color:var(--ink);border-left:5px solid var(--red);padding-left:10px}
+.blb .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.blb .row>.main{flex:1 1 100%;min-height:44px;font-weight:700}
+.blb .two{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-bottom:12px;align-items:end}
+.blb .two label,.blb .one{display:block;font-size:14px;color:var(--soft)}
+.blb .two :is(input,select),.blb .one :is(input,select){color:var(--ink);font-size:17px}
+.blb input[type=range]{width:100%;accent-color:var(--ink);min-height:32px}
+.blb .six{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:8px}.blb .six button{padding:4px 0}
+.blb details{border-top:1px solid var(--ink);padding-top:8px;margin-top:14px}
+.blb details+details{margin-top:8px}
+.blb summary{font-weight:700;cursor:pointer;min-height:36px;padding:5px 0}
+.blb .word{grid-area:word;border-top:1px solid var(--ink);display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;padding:16px var(--pad);align-items:start}
+.blb .wordbar{display:grid;gap:8px;justify-items:start}.blb .wordbar label{font-weight:700}
+.blb #text{resize:vertical;font-size:19px;line-height:1.3}
+.blb #words{width:100%;height:clamp(120px,19vh,240px);display:block;fill:var(--ink)}
+.blb #words .miss{fill:transparent;stroke:var(--ink);stroke-width:.8;stroke-dasharray:3 2;cursor:pointer}
+.blb #words .hit{fill:transparent;cursor:pointer}
+.blb #words text{font:700 26px "Bricolage Grotesque",system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink);pointer-events:none}
+.blb dialog{border:0;border-radius:0;background:var(--yellow);color:var(--ink);max-width:420px;padding:28px;font-size:18px}
+.blb dialog p{margin:0 0 20px}
+.blb dialog .row>.main{flex:0 1 auto}
+.blb dialog::backdrop{background:#111a}
+@media(max-width:1080px){
+  .blb{grid-template:"head" auto "tray" auto "main" auto "panel" auto "word" auto / minmax(0,1fr);height:auto;min-height:0;--pad:18px}
+  .blb nav{display:flex;overflow-x:auto;padding:12px var(--pad);border-right:0;border-bottom:1px solid var(--ink)}
+  .blb nav button{flex:none;width:44px}.blb nav form{flex:none;width:180px;margin:0}
+  .blb #board{height:min(100vw,62vh)}
+  .blb aside{border-left:0}
+  .blb .word{grid-template-columns:minmax(0,1fr)}
+  .blb .acts{margin-left:0}
+}
+@media(max-width:480px){.blb .steps{display:flex}.blb .steps button{flex:1 1 auto;padding:5px 6px}}
+@media(pointer:coarse){.blb button:not(nav button),.blb input,.blb select{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.blb *{animation:none!important;transition:none!important}}

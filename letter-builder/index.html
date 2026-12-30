@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Block letter builder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="blb" id="app" data-step="1">
+  <header>
+    <h1>Block letter builder</h1>
+    <label class="name">Font name <input id="fname" type="text" maxlength="40" autocomplete="off"></label>
+    <div class="acts">
+      <button id="undo" type="button">Undo</button><button id="redo" type="button">Redo</button>
+      <button id="new" type="button">New</button><button id="open" type="button">Open</button><button id="saveproj" type="button">Save project</button>
+      <button id="otf" type="button">Download font</button><button id="zip" type="button" class="main">Download package</button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <nav id="tray" aria-label="Letters"></nav>
+  <main>
+    <div class="bar"><div class="steps" id="steps" role="group" aria-label="Steps">
+      <button type="button" data-step="1">Outline</button><button type="button" data-step="2">Incisions</button><button type="button" data-step="3">Corners</button><button type="button" data-step="4">Result</button>
+    </div></div>
+    <svg id="board" role="img" aria-label="Letter drawing board"></svg>
+    <p id="say" role="status"></p>
+  </main>
+  <aside id="panel"></aside>
+  <section class="word">
+    <div class="wordbar">
+      <label for="text">Try it in words</label>
+      <textarea id="text" rows="2" spellcheck="false"></textarea>
+      <button id="wordsvg" type="button">Download words as SVG</button>
+    </div>
+    <svg id="words" aria-label="Your text in blocks"></svg>
+  </section>
+  <dialog id="ask"><p id="asktext"></p><div class="row"><button id="askno" type="button">Cancel</button><button id="askyes" type="button" class="main">Start new</button></div></dialog>
+</div>
+<script src="vendor/clipper.js"></script>
+<script src="vendor/opentype.min.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/export.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
