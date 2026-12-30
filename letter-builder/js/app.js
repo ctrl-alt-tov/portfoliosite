@@ -342,6 +342,7 @@
   function start(kept) {
     let p = kept && kept.project; if (!p) try { p = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
     try { project = clean(p); } catch (e) { project = starter(); }
+    if (['JOY', 'GREY ONYX'].some(w => project.text === 'QUICK BLOCK\nMAZE OF ' + w)) project.text = STARTER.text;   // earlier sample sentences
     // once per browser: work saved under an earlier default name gets the current default
     try {
       const old = localStorage.getItem(KEY + '-renamed') ? ['OPENFONT-CUSTOM'] : ['Cover', 'Block Font', 'My Font', 'OPENFONT-CUSTOM'];

@@ -2,7 +2,7 @@
    and paste the contents of that file here, after "const STARTER =", to start with your own set. */
 const STARTER = {
 "name": "openfont_custom",
-"text": "QUICK BLOCK\nMAZE OF JOY",
+"text": "QUICK BLOCK\nMAZE OF GYPSUM",
 "set": {"w": 3, "s": 5, "l": 20, "gap": 3, "space": 37.5, "caps": "round", "grids": [6, 4, 2, 12]},
 "glyphs": {
 "A": {"width":75,"n":7,"outline":[[{"id":1,"x":0,"y":0},{"id":2,"x":75,"y":0},{"id":3,"x":75,"y":75},{"id":4,"x":0,"y":75}]],"cuts":[{"id":5,"pts":[{"x":37.5,"y":16.05},{"x":37.5,"y":28.5}]},{"id":6,"pts":[{"x":37.5,"y":75},{"x":37.5,"y":43.75}]}],"radii":{"o1|o4":"l","o1|o2":"l","c6.0R|o3":"l","c6.0L|o3":"l"}},

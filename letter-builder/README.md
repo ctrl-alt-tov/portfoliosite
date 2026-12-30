@@ -20,6 +20,7 @@ You can also double-click `index.html` to use it offline.
 
 ## Files
 
+- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: the letter O in white on red
 - `js/geometry.js`: outline minus incisions, corner radii and how they are made to fit
 - `js/export.js`: SVG, PNG, OpenType font, package
 - `js/app.js`: the interface
